@@ -25,6 +25,8 @@ Keep the server running while the website is in use. Do not forward port 8000 fr
 
 The database is saved in `library.sqlite3` beside the server and is created on first start. Keep a backup of this file; it contains the collection and loan records. Removing a title does not erase its completed loan records. The initial catalog is seeded only when the database has no titles.
 
+Use the running server URL (`http://localhost:8000`) for catalog data, borrowing, and librarian sign-in. The HTML pages can also be opened directly to read their content, but direct file mode does not connect to the shared catalog or owner tools.
+
 ## Configuration
 
 - `LIBRARY_ADMIN_PASSWORD` (required): owner password; use a unique password with at least 12 characters.

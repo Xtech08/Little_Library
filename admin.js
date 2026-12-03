@@ -1,6 +1,7 @@
 (() => {
   const loginPanel = document.querySelector("#login-panel");
   const dashboard = document.querySelector("#dashboard");
+  const serverNotice = document.querySelector("#server-notice");
   const loginForm = document.querySelector("#login-form");
   const loginError = document.querySelector("#login-error");
   const addError = document.querySelector("#add-error");
@@ -27,11 +28,19 @@
   }
 
   function showLogin() {
+    serverNotice.hidden = true;
     loginPanel.hidden = false;
     dashboard.hidden = true;
   }
 
+  function showOffline() {
+    serverNotice.hidden = false;
+    loginPanel.hidden = true;
+    dashboard.hidden = true;
+  }
+
   function showDashboard() {
+    serverNotice.hidden = true;
     loginPanel.hidden = true;
     dashboard.hidden = false;
     loadDashboard();
@@ -195,7 +204,7 @@
 
   api("/api/admin/me")
     .then((data) => data.authenticated ? showDashboard() : showLogin())
-    .catch(showLogin);
+    .catch(showOffline);
   window.setInterval(() => {
     if (!dashboard.hidden) loadDashboard();
   }, 15_000);

@@ -117,7 +117,19 @@ class LibraryServerTests(unittest.TestCase):
         self.assertEqual(history["active"], 0)
 
     def test_pages_are_served_and_admin_session_can_sign_out(self):
-        for path in ("/", "/about", "/how-to-borrow", "/admin", "/styles.css", "/app.js", "/admin.js"):
+        for path in (
+            "/",
+            "/index.html",
+            "/about",
+            "/about.html",
+            "/how-to-borrow",
+            "/how-to-borrow.html",
+            "/admin",
+            "/admin.html",
+            "/styles.css",
+            "/app.js",
+            "/admin.js",
+        ):
             self.connection.request("GET", path)
             response = self.connection.getresponse()
             body = response.read()

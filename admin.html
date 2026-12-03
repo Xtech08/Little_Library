@@ -10,12 +10,12 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Little Library home"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a>
+      <a class="brand" href="index.html" aria-label="Little Library home"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="/">Browse books</a>
-        <a class="nav-link" href="/how-to-borrow">How it works</a>
-        <a class="nav-link" href="/about">About</a>
-        <a class="nav-link nav-owner active" href="/admin">Librarian</a>
+        <a class="nav-link" href="index.html">Browse books</a>
+        <a class="nav-link" href="how-to-borrow.html">How it works</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link nav-owner active" href="admin.html">Librarian</a>
       </nav>
     </header>
     <main class="admin-page">
@@ -24,6 +24,13 @@
         <h1>The librarian’s desk</h1>
         <p>Only the librarian can add or remove titles and change the number of copies.</p>
       </div>
+      <section class="admin-card server-notice" id="server-notice" aria-live="polite">
+        <h2>Start the library server to manage books</h2>
+        <p>Owner sign-in and inventory updates need the shared library server. From this project folder, start it with:</p>
+        <pre><code>export LIBRARY_ADMIN_PASSWORD='your-unique-password'
+python3 server.py</code></pre>
+        <p>Then open <strong>http://localhost:8000/admin</strong>. For the complete setup and network instructions, see <a href="README.md">README.md</a>.</p>
+      </section>
       <section class="admin-card login-panel" id="login-panel">
         <h2>Welcome back</h2>
         <p>Sign in to manage the library collection.</p>
@@ -59,7 +66,7 @@
         </section>
       </div>
     </main>
-    <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a><span>Good books make good company.</span><a href="/">Back to the shelves <span aria-hidden="true">↗</span></a></footer>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a><span>Good books make good company.</span><a href="index.html">Back to the shelves <span aria-hidden="true">↗</span></a></footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

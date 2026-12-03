@@ -117,6 +117,10 @@ input:focus { border-color: #91a28e; box-shadow: 0 0 0 3px rgb(73 109 84 / 10%);
 .admin-card { margin-bottom: 16px; padding: 22px; border: 1px solid var(--line); background: var(--surface); }
 .admin-card h2 { margin-bottom: 5px; font-size: 22px; }
 .admin-card > p { margin: 0 0 16px; color: var(--muted); font-size: 12px; }
+.server-notice { border-left: 3px solid var(--orange); background: #fffaf1; }
+.server-notice p { margin: 9px 0; color: #647066; font-size: 12px; }
+.server-notice pre { overflow-x: auto; margin: 12px 0; padding: 13px 15px; background: #263b2d; color: #f7f5eb; font-size: 12px; line-height: 1.7; }
+.server-notice a { color: var(--green-dark); font-weight: 700; }
 .admin-form { display: grid; grid-template-columns: 1.2fr 1fr 100px auto; align-items: end; gap: 10px; }
 .admin-form label, .login-form label { display: grid; gap: 5px; color: #647066; font-size: 10px; font-weight: 700; }
 .admin-form .button, .login-form .button { min-height: 41px; }
