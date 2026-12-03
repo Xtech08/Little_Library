@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Librarian — Little Library</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Little Library home"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/">Browse books</a>
+        <a class="nav-link" href="/how-to-borrow">How it works</a>
+        <a class="nav-link" href="/about">About</a>
+        <a class="nav-link nav-owner active" href="/admin">Librarian</a>
+      </nav>
+    </header>
+    <main class="admin-page">
+      <div class="admin-head">
+        <p class="eyebrow">Collection management</p>
+        <h1>The librarian’s desk</h1>
+        <p>Only the librarian can add or remove titles and change the number of copies.</p>
+      </div>
+      <section class="admin-card login-panel" id="login-panel">
+        <h2>Welcome back</h2>
+        <p>Sign in to manage the library collection.</p>
+        <form class="login-form" id="login-form">
+          <label>Username<input class="field" name="username" autocomplete="username" required /></label>
+          <label>Password<input class="field" name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="button button-dark" type="submit">Sign in</button>
+        </form>
+        <p class="error-message" id="login-error" hidden></p>
+      </section>
+      <div id="dashboard" hidden>
+        <div class="admin-top"><p class="section-subtitle">Your changes update the shared library for everyone.</p><button class="logout-button" id="logout" type="button">Sign out</button></div>
+        <section class="admin-card">
+          <h2>Add a book</h2>
+          <p>Enter a new title and its initial number of copies.</p>
+          <form class="admin-form" id="add-form">
+            <label>Book title<input class="field" name="title" maxlength="100" required placeholder="e.g. The Secret Garden" /></label>
+            <label>Author<input class="field" name="author" maxlength="80" placeholder="Optional" /></label>
+            <label>Copies<input class="field" name="copies" type="number" min="1" max="999" value="1" required /></label>
+            <button class="button button-dark" type="submit">Add title</button>
+          </form>
+          <p class="error-message" id="add-error" hidden></p>
+        </section>
+        <section class="admin-card">
+          <h2>Manage the shelves</h2>
+          <p>Use + / − to adjust copies. You can remove a title only when none of its copies are borrowed.</p>
+          <div class="admin-list" id="admin-books"></div>
+        </section>
+        <section class="admin-card">
+          <h2>Books currently borrowed</h2>
+          <p>Check in a physical return here, including books borrowed from another device.</p>
+          <div class="loan-admin-list" id="admin-loans"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a><span>Good books make good company.</span><a href="/">Back to the shelves <span aria-hidden="true">↗</span></a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

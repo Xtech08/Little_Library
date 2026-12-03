@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Browse and borrow books from the Little Library." />
+    <title>Little Library — Find your next read</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Little Library home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Little Library</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="/">Browse books</a>
+        <a class="nav-link" href="/how-to-borrow">How it works</a>
+        <a class="nav-link" href="/about">About</a>
+        <a class="nav-link nav-owner" href="/admin">Librarian</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A little place for big stories</p>
+          <h1>Find a book.<br /><span>Find a new world.</span></h1>
+          <p class="welcome-text">Browse the shelves, borrow something lovely, and bring it back when you’re ready for your next story.</p>
+          <a class="button button-dark" href="#catalog">Explore the shelves <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="plant plant-one">⌁</div>
+          <div class="stack">
+            <div class="book book-one"><span>THE ART OF<br />SLOW LIVING</span></div>
+            <div class="book book-two"><span>GARDEN<br />STORIES</span></div>
+            <div class="book book-three"><span>WILD<br />PLACES</span></div>
+          </div>
+          <div class="plant plant-two">✳</div>
+          <div class="art-caption">a quiet corner<br />for curious minds</div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="Library at a glance">
+        <div class="stat"><span class="stat-number" id="title-count">—</span><span class="stat-label">titles on our shelves</span></div>
+        <div class="stat"><span class="stat-number" id="available-count">—</span><span class="stat-label">copies ready to borrow</span></div>
+        <div class="stat"><span class="stat-number" id="borrowed-count">—</span><span class="stat-label">stories out in the world</span></div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">Take a look around</p>
+            <h2>On the shelves</h2>
+            <p class="section-subtitle">A book is only waiting for its next reader.</p>
+          </div>
+          <label class="search-wrap">
+            <span class="sr-only">Search books</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Title or author" autocomplete="off" />
+          </label>
+        </div>
+        <div class="book-grid" id="book-list" aria-live="polite">
+          <div class="loading-card">Opening the shelves…</div>
+        </div>
+      </section>
+
+      <section class="borrow-section">
+        <div class="borrow-copy">
+          <p class="eyebrow">Keep your stories close</p>
+          <h2>Your borrowed books</h2>
+          <p class="section-subtitle">Books you borrow here stay on this device so you can return them whenever you’re ready.</p>
+        </div>
+        <div class="loan-grid" id="loan-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">L</span><span>Little Library</span></a>
+      <span>Good books make good company.</span>
+      <a href="/about">A little about us <span aria-hidden="true">↗</span></a>
+    </footer>
+    <dialog class="borrow-dialog" id="borrow-dialog" aria-labelledby="borrow-dialog-title">
+      <form id="borrow-form">
+        <p class="eyebrow">One small thing</p>
+        <h2 id="borrow-dialog-title">Who’s borrowing this book?</h2>
+        <p class="section-subtitle" id="borrow-dialog-book"></p>
+        <label class="dialog-label" for="borrower-name">Your name</label>
+        <input class="field" id="borrower-name" name="borrower" maxlength="80" autocomplete="name" required />
+        <div class="dialog-actions">
+          <button class="button-small" id="cancel-borrow" type="button">Not now</button>
+          <button class="button button-dark" type="submit">Borrow this book</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
