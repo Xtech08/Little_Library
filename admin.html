@@ -26,16 +26,16 @@
       </div>
       <section class="admin-card server-notice" id="server-notice" aria-live="polite">
         <h2>Start the library server to manage books</h2>
-        <p>Owner sign-in and inventory updates need the shared library server. From this project folder, start it with:</p>
-        <pre><code>export LIBRARY_ADMIN_PASSWORD='your-unique-password'
-python3 server.py</code></pre>
-        <p>Then open <strong>http://localhost:8000/admin</strong>. For the complete setup and network instructions, see <a href="README.md">README.md</a>.</p>
+        <p>Double-click <strong>start-library.command</strong> in the project folder. It will ask you to create your password and start the shared library.</p>
+        <p>Keep its Terminal window open, then visit <strong>http://localhost:8000/admin</strong>.</p>
+        <p>Sign in with username <strong>librarian</strong> and the password you created. You can then add titles, add or remove copies, delete titles with no active borrows, and check books in.</p>
+        <p>For more detail, see <a href="README.md">README.md</a>.</p>
       </section>
       <section class="admin-card login-panel" id="login-panel">
         <h2>Welcome back</h2>
-        <p>Sign in to manage the library collection.</p>
+        <p>Sign in with username <strong>librarian</strong> and the password you chose when starting the server.</p>
         <form class="login-form" id="login-form">
-          <label>Username<input class="field" name="username" autocomplete="username" required /></label>
+          <label>Username<input class="field" name="username" value="librarian" autocomplete="username" required /></label>
           <label>Password<input class="field" name="password" type="password" autocomplete="current-password" required /></label>
           <button class="button button-dark" type="submit">Sign in</button>
         </form>

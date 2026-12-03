@@ -175,8 +175,9 @@
 
   document.querySelector("#add-form").addEventListener("submit", async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     addError.hidden = true;
-    const values = new FormData(event.currentTarget);
+    const values = new FormData(form);
     try {
       await api("/api/admin/add", {
         method: "POST",
@@ -186,8 +187,7 @@
           copies: Number(values.get("copies"))
         })
       });
-      event.currentTarget.reset();
-      event.currentTarget.elements.copies.value = "1";
+      form.reset();
       await loadDashboard();
       notify("New title added to the library.");
     } catch (error) {
